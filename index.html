@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priya & Arjun | Wedding Celebration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#F8E8E8',
+                        ivory: '#FFFFF0',
+                        champagne: '#F7E7CE',
+                        gold: '#D4AF37',
+                        rosegold: '#B76E79',
+                        cream: '#FFF8F0',
+                        softpink: '#FFE4E1',
+                    },
+                    fontFamily: {
+                        script: ['Great Vibes', 'cursive'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hide scrollbar during intro */
+        body.intro-active {
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #D4AF37, #B76E79);
+            border-radius: 10px;
+        }
+
+        /* ============================================
+           INTRO CURTAIN STYLES
+           ============================================ */
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            transition: opacity 0.8s ease-out;
+        }
+
+        .intro-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Curtain Panels */
+        .curtain-left, .curtain-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(180deg, #2d1810 0%, #1a0f0a 50%, #0d0705 100%);
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+            overflow: hidden;
+        }
+
+        .curtain-left {
+            left: 0;
+            transform-origin: left center;
+        }
+
+        .curtain-right {
+            right: 0;
+            transform-origin: right center;
+        }
+
+        .curtain-left.open {
+            transform: translateX(-100%);
+        }
+
+        .curtain-right.open {
+            transform: translateX(100%);
+        }
+
+        /* Curtain Texture */
+        .curtain-left::before, .curtain-right::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(212, 175, 55, 0.03) 2px,
+                rgba(212, 175, 55, 0.03) 4px
+            );
+        }
+
+        /* Curtain Drapes Effect */
+        .curtain-left::after, .curtain-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(0,0,0,0.1) 5%,
+                transparent 10%,
+                rgba(255,255,255,0.02) 15%,
+                transparent 20%
+            );
+        }
+
+        /* Gold Trim on Curtains */
+        .curtain-left .curtain-trim {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(180deg, #D4AF37 0%, #B8860B 50%, #D4AF37 100%);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .curtain-right .curtain-trim {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(180deg, #D4AF37 0%, #B8860B 50%, #D4AF37 100%);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Intro Content */
+        .intro-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .intro-monogram {
+            font-family: 'Great Vibes', cursive;
+            font-size: 8rem;
+            color: #D4AF37;
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.5);
+            animation: intro-glow 2s ease-in-out infinite alternate;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes intro-glow {
+            from { text-shadow: 0 0 30px rgba(212, 175, 55, 0.3); }
+            to { text-shadow: 0 0 60px rgba(212, 175, 55, 0.8), 0 0 100px rgba(212, 175, 55, 0.4); }
+        }
+
+        .intro-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.3em;
+            margin-bottom: 3rem;
+        }
+
+        .intro-tap-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.875rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-tap-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #D4AF37, #B76E79);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+            z-index: -1;
+        }
+
+        .intro-tap-btn:hover {
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        .intro-tap-btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .intro-tap-btn .tap-icon {
+            animation: tap-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes tap-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Sparkles in intro */
+        .intro-sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #D4AF37;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: float 15s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(90deg); }
+            50% { transform: translateY(-60px) rotate(180deg); }
+            75% { transform: translateY(-30px) rotate(270deg); }
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Shimmer Effect */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Pulse Animation */
+        .pulse-gold {
+            animation: pulseGold 2s infinite;
+        }
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+        }
+
+        /* Timeline Connector */
+        .timeline-line {
+            background: linear-gradient(180deg, #D4AF37 0%, #B76E79 50%, #D4AF37 100%);
+        }
+
+        /* Heart Beat */
+        .heartbeat {
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Glow Effect */
+        .glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            background: linear-gradient(135deg, #D4AF37, #B76E79, #D4AF37);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            border-radius: inherit;
+        }
+
+        /* Music Button */
+        .music-btn {
+            transition: all 0.3s ease;
+        }
+        .music-btn.playing {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Gallery Hover Effect */
+        .gallery-item {
+            overflow: hidden;
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        /* Event Card Hover */
+        .event-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Floral Decorations */
+        .floral-corner {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Countdown Numbers */
+        .countdown-number {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,232,232,0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* RSVP Form Focus */
+        .form-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Elegant Divider */
+        .elegant-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .elegant-divider::before,
+        .elegant-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        /* Hero Background Image */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(255,248,240,0.85), rgba(248,232,232,0.9)),
+                              url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Image overlay */
+        .img-overlay {
+            position: relative;
+        }
+        .img-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans text-gray-800 overflow-x-hidden intro-active">
+
+    <!-- ============================================
+         INTRO CURTAIN OVERLAY
+         ============================================ -->
+    <div id="introOverlay" class="intro-overlay">
+        <!-- Left Curtain -->
+        <div id="curtainLeft" class="curtain-left">
+            <div class="curtain-trim"></div>
+        </div>
+
+        <!-- Right Curtain -->
+        <div id="curtainRight" class="curtain-right">
+            <div class="curtain-trim"></div>
+        </div>
+
+        <!-- Sparkles -->
+        <div class="intro-sparkle" style="top: 20%; left: 30%; animation-delay: 0s;"></div>
+        <div class="intro-sparkle" style="top: 40%; left: 70%; animation-delay: 0.5s;"></div>
+        <div class="intro-sparkle" style="top: 60%; left: 25%; animation-delay: 1s;"></div>
+        <div class="intro-sparkle" style="top: 30%; left: 75%; animation-delay: 1.5s;"></div>
+        <div class="intro-sparkle" style="top: 70%; left: 60%; animation-delay: 0.3s;"></div>
+        <div class="intro-sparkle" style="top: 15%; left: 50%; animation-delay: 0.8s;"></div>
+        <div class="intro-sparkle" style="top: 80%; left: 40%; animation-delay: 1.2s;"></div>
+
+        <!-- Intro Content -->
+        <div class="intro-content">
+            <div class="intro-monogram">P & A</div>
+            <div class="intro-date">15 . 12 . 2026</div>
+            <p class="text-white/60 font-serif text-lg italic mb-8">"Two souls becoming one"</p>
+            <button id="introBtn" class="intro-tap-btn">
+                <span class="tap-icon">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                    </svg>
+                </span>
+                <span>Tap to Open</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Particles Container -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-10"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/magic-chime-05.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button id="musicBtn" class="music-btn fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center border-2 border-gold hover:bg-champagne transition-all duration-300">
+        <svg id="musicIcon" class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M9 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-40 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#hero" class="font-script text-2xl text-gold">P & A</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#story" class="text-sm font-medium text-gray-700 hover:text-gold transition-colors">Our Story</a>
+                    <a href="#events" class="text-sm font-medium text-gray-700 hover:text-gold transition-colors">Events</a>
+                    <a href="#gallery" class="text-sm font-medium text-gray-700 hover:text-gold transition-colors">Gallery</a>
+                    <a href="#rsvp" class="text-sm font-medium text-gray-700 hover:text-gold transition-colors">RSVP</a>
+                    <a href="#location" class="text-sm font-medium text-gray-700 hover:text-gold transition-colors">Location</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-lg">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#story" class="block text-sm font-medium text-gray-700 hover:text-gold transition-colors py-2">Our Story</a>
+                <a href="#events" class="block text-sm font-medium text-gray-700 hover:text-gold transition-colors py-2">Events</a>
+                <a href="#gallery" class="block text-sm font-medium text-gray-700 hover:text-gold transition-colors py-2">Gallery</a>
+                <a href="#rsvp" class="block text-sm font-medium text-gray-700 hover:text-gold transition-colors py-2">RSVP</a>
+                <a href="#location" class="block text-sm font-medium text-gray-700 hover:text-gold transition-colors py-2">Location</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-rosegold/10 to-transparent rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-gold/10 to-transparent rounded-full blur-3xl"></div>
+
+        <!-- Floral SVG Decorations -->
+        <svg class="floral-corner top-0 left-0 transform rotate-0" viewBox="0 0 200 200" fill="currentColor" style="color: #D4AF37;">
+            <path d="M0,100 Q50,50 100,0 Q50,50 0,100 Q50,150 100,200 Q50,150 0,100" opacity="0.3"/>
+            <circle cx="50" cy="50" r="20" opacity="0.2"/>
+            <circle cx="30" cy="80" r="15" opacity="0.15"/>
+        </svg>
+        <svg class="floral-corner top-0 right-0 transform rotate-90" viewBox="0 0 200 200" fill="currentColor" style="color: #B76E79;">
+            <path d="M0,100 Q50,50 100,0 Q50,50 0,100 Q50,150 100,200 Q50,150 0,100" opacity="0.3"/>
+            <circle cx="50" cy="50" r="20" opacity="0.2"/>
+        </svg>
+
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto">
+            <!-- Save the Date Badge -->
+            <div class="fade-in mb-8">
+                <span class="inline-block px-6 py-2 bg-white/60 backdrop-blur-sm rounded-full text-sm font-sans tracking-[0.3em] text-gold border border-gold/30">
+                    SAVE THE DATE
+                </span>
+            </div>
+
+            <!-- Couple Names -->
+            <div class="fade-in mb-6">
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-gold glow mb-4">
+                    Priya
+                </h1>
+                <div class="flex items-center justify-center gap-4 my-4">
+                    <div class="w-16 sm:w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                    <span class="font-serif text-2xl sm:text-3xl text-rosegold italic">&</span>
+                    <div class="w-16 sm:w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                </div>
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-gold glow">
+                    Arjun
+                </h1>
+            </div>
+
+            <!-- Tagline -->
+            <p class="fade-in font-serif text-xl sm:text-2xl md:text-3xl text-gray-600 italic mb-8">
+                "Two souls, one beautiful journey"
+            </p>
+
+            <!-- Wedding Date -->
+            <div class="fade-in inline-block">
+                <div class="gradient-border rounded-2xl p-8 bg-white/50 backdrop-blur-sm">
+                    <p class="font-sans text-sm tracking-[0.2em] text-gray-500 mb-2">WEDDING CELEBRATION</p>
+                    <p class="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-800 mb-2">December 15, 2026</p>
+                    <p class="font-sans text-sm tracking-wider text-gold">Mumbai, India</p>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 fade-in">
+                <div class="flex flex-col items-center gap-2 text-gold/70 animate-bounce">
+                    <span class="text-xs tracking-widest">SCROLL</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="relative py-20 bg-gradient-to-b from-cream to-white overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23D4AF37&quot; fill-opacity=&quot;0.4&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+            <div class="fade-in">
+                <span class="font-script text-4xl sm:text-5xl text-gold">Counting Down</span>
+                <p class="font-serif text-lg text-gray-600 mt-2 italic">to our forever begins</p>
+            </div>
+
+            <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 mt-12">
+                <div class="countdown-number rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <span id="days" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold block">00</span>
+                    <span class="font-sans text-xs sm:text-sm tracking-widest text-gray-500 mt-2 block">DAYS</span>
+                </div>
+                <div class="countdown-number rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <span id="hours" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold block">00</span>
+                    <span class="font-sans text-xs sm:text-sm tracking-widest text-gray-500 mt-2 block">HOURS</span>
+                </div>
+                <div class="countdown-number rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <span id="minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold block">00</span>
+                    <span class="font-sans text-xs sm:text-sm tracking-widest text-gray-500 mt-2 block">MINUTES</span>
+                </div>
+                <div class="countdown-number rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <span id="seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl text-rosegold block">00</span>
+                    <span class="font-sans text-xs sm:text-sm tracking-widest text-gray-500 mt-2 block">SECONDS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Story Section -->
+    <section id="story" class="relative py-24 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">Our Love Story</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"A love written in the stars"</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full timeline-line hidden md:block"></div>
+
+                <!-- Timeline Items -->
+                <div class="space-y-12 md:space-y-24">
+                    <!-- First Meeting -->
+                    <div class="fade-in relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-gradient-to-br from-blush to-cream p-8 rounded-3xl shadow-xl">
+                                <span class="inline-block px-4 py-1 bg-gold/10 rounded-full text-gold text-sm font-sans mb-4">2021</span>
+                                <h3 class="font-serif text-2xl text-gray-800 mb-3">When Our Eyes Met</h3>
+                                <p class="font-sans text-gray-600 leading-relaxed">It was a rainy evening in Mumbai when fate brought us together at a friend's party. One glance was all it took to know something magical had begun.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-gold rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="w-full h-64 md:h-80 rounded-3xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80"
+                                     alt="First meeting"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- First Date -->
+                    <div class="fade-in relative flex flex-col md:flex-row-reverse items-center">
+                        <div class="md:w-1/2 md:pl-12 md:text-left mb-6 md:mb-0">
+                            <div class="bg-gradient-to-bl from-champagne to-cream p-8 rounded-3xl shadow-xl">
+                                <span class="inline-block px-4 py-1 bg-rosegold/10 rounded-full text-rosegold text-sm font-sans mb-4">2022</span>
+                                <h3 class="font-serif text-2xl text-gray-800 mb-3">Our First Date</h3>
+                                <p class="font-sans text-gray-600 leading-relaxed">A starlit dinner by Marine Drive turned into hours of conversation. We discovered shared dreams, endless laughter, and a connection that felt like home.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-rosegold rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <div class="md:w-1/2 md:pr-12">
+                            <div class="w-full h-64 md:h-80 rounded-3xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800&q=80"
+                                     alt="First date"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- The Proposal -->
+                    <div class="fade-in relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                            <div class="bg-gradient-to-br from-softpink to-cream p-8 rounded-3xl shadow-xl">
+                                <span class="inline-block px-4 py-1 bg-gold/10 rounded-full text-gold text-sm font-sans mb-4">2025</span>
+                                <h3 class="font-serif text-2xl text-gray-800 mb-3">She Said Yes!</h3>
+                                <p class="font-sans text-gray-600 leading-relaxed">Under a canopy of fairy lights in our favorite café, he got down on one knee. With trembling hands and a heart full of love, he asked the question that would change everything forever.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-gold to-rosegold rounded-full border-4 border-white shadow-lg hidden md:flex items-center justify-center heartbeat">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="w-full h-64 md:h-80 rounded-3xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800&q=80"
+                                     alt="Proposal"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="relative py-24 bg-gradient-to-b from-cream via-blush/30 to-cream overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">Wedding Events</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"Join us in celebrating love"</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Haldi -->
+                <div class="fade-in event-card">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1583089892943-e02e5b017b6a?w=600&q=80"
+                                 alt="Haldi ceremony"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-yellow-500/30 to-transparent"></div>
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="font-script text-3xl text-gold mb-2">Haldi</h3>
+                            <p class="font-serif text-gray-800 text-lg mb-2">December 13, 2026</p>
+                            <p class="font-sans text-gray-500 text-sm mb-4">10:00 AM - 2:00 PM</p>
+                            <p class="font-sans text-gray-600 text-sm">..... Residence<br>Juhu, Mumbai</p>
+                            <div class="mt-6 pt-6 border-t border-gray-100">
+                                <span class="text-xs font-sans tracking-widest text-gold">DRESS CODE: YELLOW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mehendi -->
+                <div class="fade-in event-card">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1600074169098-16a54d791d0d?w=600&q=80"
+                                 alt="Mehendi ceremony"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-green-500/30 to-transparent"></div>
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="font-script text-3xl text-green-600 mb-2">Mehendi</h3>
+                            <p class="font-serif text-gray-800 text-lg mb-2">December 13, 2026</p>
+                            <p class="font-sans text-gray-500 text-sm mb-4">4:00 PM - 9:00 PM</p>
+                            <p class="font-sans text-gray-600 text-sm">..... Residence<br>Juhu, Mumbai</p>
+                            <div class="mt-6 pt-6 border-t border-gray-100">
+                                <span class="text-xs font-sans tracking-widest text-green-600">DRESS CODE: GREEN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sangeet -->
+                <div class="fade-in event-card">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80"
+                                 alt="Sangeet night"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-purple-500/30 to-transparent"></div>
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="font-script text-3xl text-purple-600 mb-2">Sangeet</h3>
+                            <p class="font-serif text-gray-800 text-lg mb-2">December 14, 2026</p>
+                            <p class="font-sans text-gray-500 text-sm mb-4">7:00 PM - Midnight</p>
+                            <p class="font-sans text-gray-600 text-sm">Grand Ballroom<br>Taj Lands End, Bandra</p>
+                            <div class="mt-6 pt-6 border-t border-gray-100">
+                                <span class="text-xs font-sans tracking-widest text-purple-600">DRESS CODE: COCKTAIL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wedding Ceremony -->
+                <div class="fade-in event-card lg:col-span-1 md:col-span-2 lg:col-start-1">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-gold/30">
+                        <div class="h-48 relative">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
+                                 alt="Wedding ceremony"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gold/40 to-transparent shimmer"></div>
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="font-script text-3xl text-gold mb-2">Wedding Ceremony</h3>
+                            <p class="font-serif text-gray-800 text-lg mb-2">December 15, 2026</p>
+                            <p class="font-sans text-gray-500 text-sm mb-4">11:00 AM - 3:00 PM</p>
+                            <p class="font-sans text-gray-600 text-sm">The Leela Palace<br>Andheri, Mumbai</p>
+                            <div class="mt-6 pt-6 border-t border-gold/20">
+                                <span class="text-xs font-sans tracking-widest text-gold">DRESS CODE: TRADITIONAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reception -->
+                <div class="fade-in event-card lg:col-span-2 md:col-span-2">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="md:w-1/2 h-64 md:h-auto relative">
+                                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80"
+                                     alt="Reception"
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-r from-rosegold/30 to-transparent shimmer"></div>
+                            </div>
+                            <div class="md:w-1/2 p-8 text-center md:text-left flex flex-col justify-center">
+                                <h3 class="font-script text-3xl text-rosegold mb-2">Grand Reception</h3>
+                                <p class="font-serif text-gray-800 text-lg mb-2">December 15, 2026</p>
+                                <p class="font-sans text-gray-500 text-sm mb-4">7:00 PM Onwards</p>
+                                <p class="font-sans text-gray-600 text-sm">The Leela Palace<br>Crystal Ballroom, Andheri, Mumbai</p>
+                                <div class="mt-6 pt-6 border-t border-gray-100">
+                                    <span class="text-xs font-sans tracking-widest text-rosegold">DRESS CODE: BLACK TIE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="relative py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">Our Moments</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"Captured memories, forever treasured"</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Gallery Items with Real Images -->
+                <div class="fade-in gallery-item col-span-2 row-span-2 rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&q=80"
+                         alt="Couple portrait"
+                         class="w-full h-full min-h-[400px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-8">
+                        <span class="text-white font-script text-2xl">Together Forever</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=400&q=80"
+                         alt="Ring shot"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif">The Ring</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&q=80"
+                         alt="Flowers"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif">Blooming Love</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=400&q=80"
+                         alt="Wedding decor"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif">Dreamy Details</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=400&q=80"
+                         alt="Sunset romance"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif">Golden Hour</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item col-span-2 rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80"
+                         alt="Holding hands"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
+                        <span class="text-white font-script text-xl">Hand in Hand</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=400&q=80"
+                         alt="Candid moment"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif">Laughter</span>
+                    </div>
+                </div>
+
+                <div class="fade-in gallery-item rounded-3xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1551024739-78e9d60c45ca?w=400&q=80"
+                         alt="Dance"
+                         class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif">First Dance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="relative py-24 bg-gradient-to-b from-blush/30 via-cream to-white overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1920&q=80"
+                 alt="Background"
+                 class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gold/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-rosegold/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">RSVP</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"We can't wait to celebrate with you"</p>
+            </div>
+
+            <div class="fade-in">
+                <form id="rsvpForm" class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 border border-gold/10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Full Name *</label>
+                            <input type="text" required class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 font-sans focus:outline-none transition-all" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Email *</label>
+                            <input type="email" required class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 font-sans focus:outline-none transition-all" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Phone Number</label>
+                            <input type="tel" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 font-sans focus:outline-none transition-all" placeholder="+91 98765 .....">
+                        </div>
+                        <div>
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Number of Guests *</label>
+                            <select required class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 font-sans focus:outline-none transition-all bg-white">
+                                <option value="">Select</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5+">5+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Which events will you attend? *</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 text-gold border-gray-300 rounded focus:ring-gold">
+                                    <span class="font-sans text-sm text-gray-700">Haldi</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 text-gold border-gray-300 rounded focus:ring-gold">
+                                    <span class="font-sans text-sm text-gray-700">Mehendi</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 text-gold border-gray-300 rounded focus:ring-gold">
+                                    <span class="font-sans text-sm text-gray-700">Sangeet</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 text-gold border-gray-300 rounded focus:ring-gold">
+                                    <span class="font-sans text-sm text-gray-700">Wedding</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 text-gold border-gray-300 rounded focus:ring-gold">
+                                    <span class="font-sans text-sm text-gray-700">Reception</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Will you be attending?</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="attendance" value="yes" class="w-4 h-4 text-gold border-gray-300 focus:ring-gold">
+                                    <span class="font-sans text-gray-700">Joyfully Accept</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="attendance" value="no" class="w-4 h-4 text-gold border-gray-300 focus:ring-gold">
+                                    <span class="font-sans text-gray-700">Regretfully Decline</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Dietary Requirements</label>
+                            <input type="text" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 font-sans focus:outline-none transition-all" placeholder="Vegetarian, Allergies, etc.">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-sans text-sm text-gray-600 mb-2">Message for the Couple</label>
+                            <textarea rows="4" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 font-sans focus:outline-none transition-all resize-none" placeholder="Share your wishes..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button type="submit" class="inline-flex items-center gap-3 px-12 py-4 bg-gradient-to-r from-gold to-rosegold text-white font-sans font-medium rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 pulse-gold">
+                            <span>Send RSVP</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RSVP Success Message -->
+            <div id="rsvpSuccess" class="hidden text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-gold to-rosegold rounded-full flex items-center justify-center">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="font-script text-4xl text-gold mb-4">Thank You!</h3>
+                <p class="font-serif text-xl text-gray-600">Your RSVP has been received.<br>We can't wait to celebrate with you!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="relative py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">Venue</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"Where two become one"</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-blush/50 to-cream rounded-3xl p-8 md:p-12 shadow-xl">
+                        <h3 class="font-script text-3xl text-gold mb-6">The Leela Palace</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-gray-800 text-lg">Address</p>
+                                    <p class="font-sans text-gray-600">Sahar Airport Road, Andheri East<br>Mumbai, Maharashtra 400059</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-gray-800 text-lg">Ceremony Time</p>
+                                    <p class="font-sans text-gray-600">Wedding: 11:00 AM<br>Reception: 7:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 flex-shrink-0 bg-gold/10 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-gray-800 text-lg">Contact</p>
+                                    <p class="font-sans text-gray-600">+91 22 6691 1234</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap gap-4">
+                            <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-gold text-white font-sans text-sm rounded-full hover:bg-gold/90 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                                </svg>
+                                Get Directions
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-2 px-6 py-3 border-2 border-gold text-gold font-sans text-sm rounded-full hover:bg-gold/5 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                Add to Calendar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="rounded-3xl overflow-hidden shadow-xl h-96 relative">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"
+                             alt="Venue"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end justify-center pb-8">
+                            <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white/90 backdrop-blur-sm text-gold font-sans text-sm rounded-full hover:bg-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Open in Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dress Code Section -->
+    <section class="relative py-24 bg-gradient-to-b from-cream to-blush/30 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">Dress Code</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"Dress to impress"</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="fade-in text-center">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80"
+                             alt="Yellow dress"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-gray-800 mb-2">Haldi & Mehendi</h3>
+                    <p class="font-sans text-gray-600">Yellow & Green hues<br>Traditional Indian wear</p>
+                </div>
+
+                <div class="fade-in text-center">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?w=300&q=80"
+                             alt="Traditional wear"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-gray-800 mb-2">Wedding Ceremony</h3>
+                    <p class="font-sans text-gray-600">Traditional Attire<br>Gold, Maroon, Pastels</p>
+                </div>
+
+                <div class="fade-in text-center">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80"
+                             alt="Black tie"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-xl text-gray-800 mb-2">Reception</h3>
+                    <p class="font-sans text-gray-600">Black Tie<br>Glamorous Evening Wear</p>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center fade-in">
+                <div class="inline-block bg-white/60 backdrop-blur-sm rounded-2xl px-8 py-6 border border-gold/20">
+                    <p class="font-serif text-gray-700 text-lg">
+                        Please avoid wearing white, as it's reserved for the bride
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Family Section -->
+    <section id="contact" class="relative py-24 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <span class="font-script text-5xl sm:text-6xl text-gold">Our Families</span>
+                <p class="font-serif text-lg text-gray-600 mt-4 italic">"United in love & celebration"</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Bride's Family -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-blush/50 to-cream rounded-3xl p-8 text-center shadow-xl">
+                        <div class="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80"
+                                 alt="Bride"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-script text-3xl text-rosegold mb-4">Bride's Family</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-serif text-lg text-gray-800">Mr. & Mrs. Rajesh .....</p>
+                                <p class="font-sans text-sm text-gray-500">Parents of the Bride</p>
+                            </div>
+                            <div class="pt-4 border-t border-rosegold/20">
+                                <p class="font-sans text-gray-600">
+                                    <span class="text-rosegold">Location:</span> Juhu, Mumbai
+                                </p>
+                                <p class="font-sans text-gray-600 mt-2">
+                                    <span class="text-rosegold">Phone:</span> +91 98765 .....
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Groom's Family -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-champagne/50 to-cream rounded-3xl p-8 text-center shadow-xl">
+                        <div class="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80"
+                                 alt="Groom"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-script text-3xl text-gold mb-4">Groom's Family</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-serif text-lg text-gray-800">Mr. & Mrs. Vikram .....</p>
+                                <p class="font-sans text-sm text-gray-500">Parents of the Groom</p>
+                            </div>
+                            <div class="pt-4 border-t border-gold/20">
+                                <p class="font-sans text-gray-600">
+                                    <span class="text-gold">Location:</span> Bandra, Mumbai
+                                </p>
+                                <p class="font-sans text-gray-600 mt-2">
+                                    <span class="text-gold">Phone:</span> +91 98765 .....
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="mt-16 text-center fade-in">
+                <p class="font-serif text-lg text-gray-600 mb-6">For any queries, please contact</p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="tel:+9198765....." class="inline-flex items-center gap-2 px-6 py-3 bg-gold/10 rounded-full text-gold font-sans hover:bg-gold/20 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        +91 98765 
+                    </a>
+                    <a href="mailto:priya.arjun.wedding@email.com" class="inline-flex items-center gap-2 px-6 py-3 bg-rosegold/10 rounded-full text-rosegold font-sans hover:bg-rosegold/20 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Email Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-16 bg-gradient-to-b from-blush/30 to-cream overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="fade-in">
+                <p class="font-script text-5xl text-gold mb-4">Priya & Arjun</p>
+                <p class="font-serif text-lg text-gray-600 italic mb-8">"And they lived happily ever after..."</p>
+
+                <div class="elegant-divider my-8">
+                    <span class="font-script text-2xl text-rosegold">December 15, 2026</span>
+                </div>
+
+                <p class="font-sans text-sm text-gray-500 mt-8">
+                    Made with <span class="text-rosegold heartbeat inline-block">love</span> for our special day
+                </p>
+
+                <div class="mt-6 flex justify-center gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold hover:bg-gold/20 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold hover:bg-gold/20 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top -->
+        <button id="backToTop" class="fixed bottom-24 right-6 w-12 h-12 rounded-full bg-gold text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-rosegold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+        </button>
+    </footer>
+
+    <script>
+        // ============================================
+        // Intro Curtain Animation
+        // ============================================
+        const introOverlay = document.getElementById('introOverlay');
+        const curtainLeft = document.getElementById('curtainLeft');
+        const curtainRight = document.getElementById('curtainRight');
+        const introBtn = document.getElementById('introBtn');
+
+        function openCurtains() {
+            // Add open class to curtains
+            curtainLeft.classList.add('open');
+            curtainRight.classList.add('open');
+
+            // Hide overlay after animation
+            setTimeout(() => {
+                introOverlay.classList.add('hidden');
+                document.body.classList.remove('intro-active');
+
+                // Start particles after intro
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(createParticle, i * 300);
+                }
+            }, 1500);
+        }
+
+        // Open on button click
+        introBtn.addEventListener('click', openCurtains);
+
+        // Also allow keyboard Enter/Space
+        introBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                openCurtains();
+            }
+        });
+
+        // ============================================
+        // Countdown Timer
+        // ============================================
+        function updateCountdown() {
+            const weddingDate = new Date('December 15, 2026 11:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ============================================
+        // Floating Particles
+        // ============================================
+        function createParticle() {
+            const container = document.getElementById('particles-container');
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            const symbols = ['❀', '✿', '❁', '✾', '❃', '♥', '✦', '✧', '🌸', '💮'];
+            particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            particle.style.color = Math.random() > 0.5 ? '#D4AF37' : '#B76E79';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 5) + 's';
+
+            container.appendChild(particle);
+
+            // Remove particle after animation
+            setTimeout(() => {
+                particle.remove();
+            }, 25000);
+        }
+
+        // Continuously create new particles
+        setInterval(createParticle, 3000);
+
+        // ============================================
+        // Scroll Animations
+        // ============================================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ============================================
+        // Background Music
+        // ============================================
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+            } else {
+                bgMusic.play().catch(e => console.log('Audio play failed:', e));
+                musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // ============================================
+        // Mobile Menu
+        // ============================================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ============================================
+        // RSVP Form
+        // ============================================
+        const rsvpForm = document.getElementById('rsvpForm');
+        const rsvpSuccess = document.getElementById('rsvpSuccess');
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate form submission
+            rsvpForm.classList.add('hidden');
+            rsvpSuccess.classList.remove('hidden');
+
+            // Scroll to success message
+            rsvpSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ============================================
+        // Back to Top Button
+        // ============================================
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============================================
+        // Smooth scroll for navigation links
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
